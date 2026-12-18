@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دفتر الحضانة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="نظام عربي لإدارة الحضانة في الجزائر">
+<meta name="theme-color" content="#1F7A8C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="الحضانة">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F8FA;--card:#fff;--ink:#1B2B3A;--mute:#5B6B7A;--line:#D9E3EA;--brand:#1F7A8C;--onbrand:#fff;--sun:#F2B632;--onsun:#3A2A00;--warn:#C23B4E;--ok:#2A8F60;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A22;--card:#17252F;--ink:#E8F0F5;--mute:#9DB0BE;--line:#2A3C48;--brand:#5CC2D6;--onbrand:#08222A;--sun:#F2C14E;--onsun:#2A1F00;--warn:#FF7A8A;--ok:#5FD3A0}}
+:root[data-theme="dark"]{--bg:#0F1A22;--card:#17252F;--ink:#E8F0F5;--mute:#9DB0BE;--line:#2A3C48;--brand:#5CC2D6;--onbrand:#08222A;--sun:#F2C14E;--onsun:#2A1F00;--warn:#FF7A8A;--ok:#5FD3A0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Tajawal",Tahoma,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:16px}
+h1,h2{font-family:"Baloo Bhaijaan 2","Tajawal",Tahoma,sans-serif;margin:0 0 6px}
+h1{font-size:28px;font-weight:800}h2{font-size:19px;font-weight:600;margin-top:14px}
+.date{color:var(--mute);margin:0 0 8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0 10px;z-index:5}
+.tabs button{flex:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 12px;min-height:42px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.on,.pri{background:var(--brand)!important;color:var(--onbrand);border-color:var(--brand)!important;font-weight:700}
+.sun{background:var(--sun);color:var(--onsun);border-color:var(--sun);font-weight:700}
+.danger{color:var(--warn);border-color:var(--warn)}
+.kid,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.kid{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-inline-start:6px solid var(--line)}
+.kid.in{border-inline-start-color:var(--ok)}.kid.out{border-inline-start-color:var(--mute)}
+.top{display:flex;gap:10px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;background:var(--sun);color:var(--onsun);display:grid;place-items:center;font:800 22px "Baloo Bhaijaan 2","Tajawal",sans-serif;flex:none;object-fit:cover}
+.info{flex:1;min-width:150px}.info strong{display:block}.info small{display:block;color:var(--mute)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tag{padding:2px 10px;border-radius:99px;font-size:14px;border:1px solid var(--ok);color:var(--ok)}.tag.w{border-color:var(--warn);color:var(--warn)}
+label{display:block;font-weight:500;margin:8px 0 2px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:42px}
+textarea{min-height:70px}
+.rw{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+.pos{color:var(--ok)}.neg{color:var(--warn)}
+.empty{text-align:center;color:var(--mute);padding:20px;border:2px dashed var(--line);border-radius:12px;margin-bottom:10px}
+.ov{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:4px 8px;text-align:center;white-space:nowrap}
+.foot,small.n{color:var(--mute);font-size:13px}.foot{text-align:center;margin:18px 0}
+#doc{max-width:680px;margin:0 auto;padding:16px;background:#fff;color:#000}
+#doc .dh{text-align:center;font-size:20px}#doc .dt{text-align:center;text-decoration:underline;margin:14px 0}#doc .sg{margin-top:40px;text-align:left}
+#doc table th,#doc table td{border-color:#999}
+@media print{body{background:#fff}#app,.np{display:none!important}#doc{padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <h1 id="h">دفتر الحضانة</h1><p class="date" id="dt"></p>
+  <p class="neg" id="err" hidden>تعذّر الحفظ في هذا المتصفح: المساحة ممتلئة. انسخ نسخة احتياطية من الإعدادات.</p>
+  <div class="tabs" id="t"></div><div id="main"></div>
+  <p class="foot">تُحفظ البيانات في هذا المتصفح وعلى هذا الجهاز فقط. انسخ نسخة احتياطية من الإعدادات بانتظام.</p>
+</div>
+<div id="doc" hidden></div>
+<script>
+const K='daftar-hadana-v1';
+let S={kids:[],att:{},satt:{},staff:[],exp:[],cfg:{n:'',a:'',p:''},rep:{}};
+try{const r=localStorage.getItem(K);if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+const $=i=>document.getElementById(i),pd=n=>n<10?'0'+n:''+n,ymd=d=>d.getFullYear()+'-'+pd(d.getMonth()+1)+'-'+pd(d.getDate());
+const now=new Date(),today=ymd(now);
+S.kids.forEach(k=>{if(k.fn==null){k.fn=k.name||'';k.ln='';k.health=k.note||'';k.start=today}k.pays=k.pays||[];k.fee=+k.fee||0});
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S));$('err').hidden=true}catch(e){$('err').hidden=false}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=n=>Number(n||0).toLocaleString('en-US')+' دج',nm=k=>(k.fn+' '+(k.ln||'')).trim();
+const wa=(ph,t)=>{ph=(ph||'').replace(/\D/g,'');if(ph[0]==='0')ph='213'+ph.slice(1);return 'https://wa.me/'+ph+'?text='+encodeURIComponent(t)};
+const WA=(k,t,l)=>k.phone?`<a href="${wa(k.phone,t)}" target="_blank" rel="noopener"><button type="button">${l}</button></a>`:'';
+let tab='dash',mon=today.slice(0,7),q='',ed=null,pf=null,delId=null,doc=null,logOn=false,tmpPh=null;
+let deferredPrompt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
+addEventListener('appinstalled',()=>{deferredPrompt=null});
+try{$('dt').textContent=now.toLocaleDateString('ar-DZ-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){$('dt').textContent=today}
+const B=(a,id,t,c,x)=>`<button data-a="${a}" data-id="${id||''}"${c?` class="${c}"`:''}${x||''}>${t}</button>`;
+const av=k=>k.photo?`<img class="av" src="${k.photo}" alt="">`:`<div class="av">${esc((k.fn||'?').charAt(0))}</div>`;
+const delb=(s,id)=>delId===id?`<button class="danger" data-a="delok" data-s="${s}" data-id="${id}">تأكيد الحذف</button><button data-a="delno">إلغاء</button>`:`<button class="danger" data-a="del" data-id="${id}">حذف</button>`;
+/* الحساب */
+const el=s=>{if(!s)return 0;const[a,b]=s.split('-');return Math.max(0,(now.getFullYear()-a)*12+now.getMonth()+1-b+1)};
+const paid=k=>k.pays.reduce((s,p)=>s+ +p.a,0),cov=k=>k.fee>0?Math.floor(paid(k)/k.fee):0,bal=k=>k.fee*el(k.start)-paid(k),xp=k=>k.fee>0&&cov(k)<el(k.start);
+const pto=k=>{if(!cov(k))return '—';const[a,b]=k.start.split('-'),t=a*12+ +b-2+cov(k);return Math.floor(t/12)+'/'+pd(t%12+1)};
+const od=mo=>{const o={};[S.att,S.satt].forEach(s=>{for(const d in s)if(d.startsWith(mo)&&Object.keys(s[d]).length)o[d]=1});return Object.keys(o).sort()};
+const absn=(id,st,store,mo)=>od(mo).filter(d=>d>=(st||'')&&d<=today&&!(store[d]||{})[id]).length;
+const net=(s,mo)=>Math.max(0,s.salary-Math.round(s.salary/26*absn(s.id,'',S.satt,mo)));
+const fin=mo=>{let rev=0,ex=0,sal=0;S.kids.forEach(k=>k.pays.forEach(p=>{if(p.d.startsWith(mo))rev+=+p.a}));S.exp.forEach(x=>{if(x.d.startsWith(mo))ex+=+x.a});S.staff.forEach(s=>sal+=net(s,mo));return{rev,ex,sal,pr:rev-ex-sal}};
+/* الوثائق */
+const dh=t=>`<div class="dh"><b>${esc(S.cfg.n||'الحضانة')}</b><div>${esc(S.cfg.a)} ${esc(S.cfg.p)}</div></div><h2 class="dt">${t}</h2>`;
+const cert=k=>dh('شهادة تمدرس')+`<p>تشهد إدارة ${esc(S.cfg.n||'الحضانة')} بأن الطفل(ة) <b>${esc(nm(k))}</b>، المولود(ة) بتاريخ ${esc(k.dob||'—')}، ابن(ة) ${esc(k.father||'—')} و${esc((k.mother||'')+' '+(k.mln||''))}، مسجّل(ة) بقسم «${esc(k.sec||'—')}» لدينا منذ ${esc(k.start)}، ويزاول(تزاول) دراسته(ها) بانتظام.</p><p>سُلّمت هذه الشهادة بطلب من الوليّ لاستعمالها فيما يسمح به القانون.</p><p>حُرّر بتاريخ ${today}</p><p class="sg">ختم الإدارة وإمضاؤها</p>`;
+const rcpt=(k,i)=>{const p=k.pays[i];return dh('وصل سداد')+`<div class="rw"><span>رقم الوصل</span><b>${i+1}</b></div><div class="rw"><span>الطفل</span><b>${esc(nm(k))}</b></div><div class="rw"><span>تاريخ الدفع</span><b>${p.d}</b></div><div class="rw"><span>المبلغ المسدَّد</span><b>${m(p.a)}</b></div><div class="rw"><span>المتبقي على الطفل</span><b>${m(bal(k))}</b></div><p class="sg">ختم الإدارة وإمضاؤها</p>`};
+const stmt=k=>dh('كشف المدفوعات — '+esc(nm(k)))+`<table><tr><th>الرقم</th><th>التاريخ</th><th>المبلغ</th></tr>${k.pays.map((p,i)=>`<tr><td>${i+1}</td><td>${p.d}</td><td>${m(p.a)}</td></tr>`).join('')}</table><p>المجموع: <b>${m(paid(k))}</b> — المتبقي: <b>${m(bal(k))}</b></p>`;
+const klist=()=>dh('قائمة الأطفال')+`<table><tr><th>الاسم</th><th>الميلاد</th><th>القسم</th><th>الوليّ</th><th>الهاتف</th></tr>${S.kids.map(k=>`<tr><td>${esc(nm(k))}</td><td>${esc(k.dob)}</td><td>${esc(k.sec)}</td><td>${esc(k.father)}</td><td>${esc(k.phone)}</td></tr>`).join('')}</table>`;
+const repd=()=>{const f=fin(mon);return dh('التقرير المالي لشهر '+mon)+`<div class="rw"><span>عدد الأطفال</span><b>${S.kids.length}</b></div><div class="rw"><span>الإيرادات</span><b>${m(f.rev)}</b></div><div class="rw"><span>المصاريف</span><b>${m(f.ex)}</b></div><div class="rw"><span>الرواتب</span><b>${m(f.sal)}</b></div><div class="rw"><span>الربح</span><b>${m(f.pr)}</b></div>`};
+/* الواجهات */
+const arow=(s,id,n,sub,a)=>{const r=(S[s][today]||{})[id],c=r?(r.out?'out':'in'):'',st=!r?'لم يصل بعد':r.out?`حضر ${r.in} وغادر ${r.out}`:`حضر ${r.in}`;
+ const bt=(!r?B('in',id,'حضور','pri',` data-s="${s}"`):(r.out?'':B('out',id,'انصراف','sun',` data-s="${s}"`))+B('undo',id,'تراجع','',` data-s="${s}"`));
+ return `<div class="kid ${c}">${a}<div class="info"><strong>${esc(n)}</strong><small>${st}</small>${sub}</div><div class="acts">${bt}</div></div>`};
+const vDash=()=>{const f=fin(mon),row=(a,b,c)=>`<div class="rw"><span>${a}</span><b class="${c||''}">${b}</b></div>`,
+ ab=S.kids.filter(k=>!(S.att[today]||{})[k.id]),xs=S.kids.filter(xp);
+ return `<div class="panel"><label for="mn">الشهر</label><input id="mn" type="month" value="${mon}">${row('عدد الأطفال',S.kids.length)}${row('الإيرادات',m(f.rev))}${row('المصاريف',m(f.ex))}${row('الرواتب (الصافي)',m(f.sal))}${row('الربح',m(f.pr),f.pr<0?'neg':'pos')}<p>${B('rep','','طباعة التقرير','sun')}</p></div>
+ <h2>لم يحضروا اليوم (${ab.length})</h2>${ab.map(k=>`<div class="kid"><div class="info"><strong>${esc(nm(k))}</strong></div>${WA(k,`السلام عليكم، نعلمكم بأن الطفل(ة) ${nm(k)} لم يحضر(تحضر) اليوم، نرجو الاطمئنان عليه.`,'أبلغ الوليّ')}</div>`).join('')||'<div class="empty">لا أحد.</div>'}
+ <h2>اشتراكات منتهية (${xs.length})</h2>${xs.map(k=>`<div class="kid"><div class="info"><strong>${esc(nm(k))}</strong><small>المتبقي ${m(bal(k))}</small></div>${WA(k,`السلام عليكم، نذكّركم بتجديد اشتراك الطفل(ة) ${nm(k)}، والمتبقي ${m(bal(k))}. شكراً لتعاونكم.`,'ذكّر الوليّ')}</div>`).join('')||'<div class="empty">لا اشتراك منتهٍ.</div>'}`};
+const kForm=()=>{const k=ed==='new'?{}:S.kids.find(x=>x.id===ed)||{},f=(i,l,t,v,x)=>`<label for="${i}">${l}</label><input id="${i}" type="${t||'text'}" value="${esc(v)}" ${x||''}>`;
+ return `<form class="panel" id="kf"><h2>${ed==='new'?'تسجيل طفل جديد':'تعديل البيانات'}</h2>${f('fn','الاسم','',k.fn,'required')}${f('ln','اللقب','',k.ln)}${f('fa','اسم الأب','',k.father)}${f('mo','اسم الأم','',k.mother)}${f('ml','لقب الأم','',k.mln)}${f('db','تاريخ الميلاد','date',k.dob)}${f('sc','القسم','',k.sec)}<label for="hl">الحالة الصحية (حساسية، مرض...)</label><textarea id="hl">${esc(k.health)}</textarea>${f('ph','هاتف الوليّ','tel',k.phone)}<label for="pk">الأشخاص المسموح لهم باستلام الطفل</label><textarea id="pk">${esc(k.pick)}</textarea>${f('fe','الاشتراك الشهري (دج)','number',k.fee||'','min="0"')}${f('st','بداية الاشتراك','date',k.start||today)}<label for="im">صورة الطفل</label><input id="im" type="file" accept="image/*"><p class="acts"><button class="pri" type="submit">حفظ</button><button type="button" data-a="cancel">إلغاء</button></p></form>`};
+const kl=()=>S.kids.filter(k=>(nm(k)+' '+(k.phone||'')+' '+(k.sec||'')).includes(q)).map(k=>`<div class="kid">${av(k)}<div class="info"><strong>${esc(nm(k))}</strong><small>${esc(k.sec||'')} ${k.dob?'— '+esc(k.dob):''}</small><small>${esc(k.father||'')} ${esc(k.phone||'')}</small>${k.health?`<small class="neg">صحة: ${esc(k.health)}</small>`:''}${k.pick?`<small>المستلمون: ${esc(k.pick)}</small>`:''}</div><div class="acts">${B('edit',k.id,'تعديل')}${B('cert',k.id,'شهادة تمدرس')}${delb('kid',k.id)}</div></div>`).join('')||'<div class="empty">لا نتائج.</div>';
+const vKids=()=>ed?kForm():`<p class="acts">${B('new','','+ تسجيل طفل','pri')}${B('klist','','طباعة القائمة')}</p><input id="q" placeholder="بحث سريع بالاسم أو الهاتف أو القسم" value="${esc(q)}"><h2>الأطفال (${S.kids.length})</h2><div id="lst">${kl()}</div>`;
+const logT=()=>{const ds=od(mon);return ds.length?`<div class="ov"><table><tr><th>الطفل</th>${ds.map(d=>`<th>${+d.slice(8)}</th>`).join('')}<th>غياب</th></tr>${S.kids.map(k=>`<tr><td>${esc(nm(k))}</td>${ds.map(d=>`<td>${(S.att[d]||{})[k.id]?'✓':'·'}</td>`).join('')}<td>${absn(k.id,k.start,S.att,mon)}</td></tr>`).join('')}</table></div><p><small class="n">يُحتسب اليوم مفتوحاً إذا سُجّل فيه حضور أي طفل أو موظف.</small></p>`:'<div class="empty">لا تسجيلات في هذا الشهر.</div>'};
+const vAtt=()=>`<p class="acts">${B('logt','',logOn?'عودة إلى اليوم':'السجل الشهري','sun')}</p>`+(logOn?`<label for="mn">الشهر</label><input id="mn" type="month" value="${mon}">`+logT():(S.kids.map(k=>arow('att',k.id,nm(k),`<small>غيابات هذا الشهر: ${absn(k.id,k.start,S.att,today.slice(0,7))}</small>`,av(k))).join('')||'<div class="empty">سجّل الأطفال أولاً.</div>'));
+const vPay=()=>S.kids.map(k=>`<div class="panel"><div class="top">${av(k)}<div class="info"><strong>${esc(nm(k))}</strong><small>اشتراك ${m(k.fee)} — مدفوع ${m(paid(k))} — المتبقي ${m(bal(k))}</small><small>مدفوع حتى ${pto(k)}</small></div>${k.fee>0?`<span class="tag ${xp(k)?'w':''}">${xp(k)?'منتهٍ':'ساري'}</span>`:''}</div>
+ ${k.pays.map((p,i)=>`<div class="rw"><span>${p.d} — ${m(p.a)}</span>${B('rcpt',k.id,'وصل','',` data-i="${i}"`)}</div>`).join('')}
+ ${pf===k.id?`<div class="acts"><input id="pa" type="number" min="1" placeholder="المبلغ (دج)" style="width:150px">${B('paysave',k.id,'حفظ الدفعة','pri')}${B('cancel','','إلغاء')}</div>`:`<div class="acts">${B('pay',k.id,'+ دفعة','sun')}${B('stmt',k.id,'كشف المدفوعات')}${xp(k)?WA(k,`السلام عليكم، نذكّركم بتجديد اشتراك الطفل(ة) ${nm(k)}، والمتبقي ${m(bal(k))}.`,'ذكّر الوليّ'):''}</div>`}</div>`).join('')||'<div class="empty">سجّل الأطفال أولاً.</div>';
+const vStaff=()=>`<form class="panel" id="sf"><h2>إضافة موظف</h2><label for="sn">الاسم</label><input id="sn" required><label for="sr">الوظيفة</label><input id="sr"><label for="sp">الهاتف</label><input id="sp" type="tel"><label for="sl">الراتب الشهري (دج)</label><input id="sl" type="number" min="0" required><p><button class="pri" type="submit">أضف الموظف</button></p></form>`+S.staff.map(s=>arow('satt',s.id,s.name,`<small>${esc(s.role||'')} — راتب ${m(s.salary)}</small><small>غيابات الشهر ${absn(s.id,'',S.satt,today.slice(0,7))} — الصافي ${m(net(s,today.slice(0,7)))}</small><div class="acts">${delb('staff',s.id)}</div>`,`<div class="av">${esc(s.name.charAt(0))}</div>`)).join('')+`<small class="n">يُخصم من الراتب جزء من ستة وعشرين يوماً عن كل يوم غياب.</small>`;
+const CATS=['الإيجار','الكهرباء والماء','الأكل','اللوازم','أخرى'];
+const vExp=()=>{const l=S.exp.filter(x=>x.d.startsWith(mon)),t=l.reduce((s,x)=>s+ +x.a,0);return `<form class="panel" id="xf"><h2>تسجيل مصروف</h2><label for="xc">البند</label><select id="xc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><label for="xa">المبلغ (دج)</label><input id="xa" type="number" min="1" required><label for="xd">التاريخ</label><input id="xd" type="date" value="${today}"><label for="xn">ملاحظة</label><input id="xn"><p><button class="pri" type="submit">سجّل المصروف</button></p></form><label for="mn">الشهر</label><input id="mn" type="month" value="${mon}"><h2>مصاريف الشهر: ${m(t)}</h2>${l.map(x=>`<div class="kid"><div class="info"><strong>${esc(x.c)} — ${m(x.a)}</strong><small>${x.d} ${esc(x.n||'')}</small></div><div class="acts">${delb('exp',x.id)}</div></div>`).join('')||'<div class="empty">لا مصاريف.</div>'}`};
+const installBtn=()=>{
+ if(deferredPrompt) return B('install','','📲 تثبيت التطبيق على الجهاز','pri');
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ if(standalone) return '<small class="n">✓ التطبيق مثبّت ويعمل كتطبيق مستقل.</small>';
+ return '<small class="n">لتثبيت التطبيق: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». على iPhone استعمل زر المشاركة في Safari.</small>';
+};
+const vSet=()=>`<div class="panel"><h2>تثبيت التطبيق</h2><div class="acts" id="instw">${installBtn()}</div></div><div class="panel"><h2>بيانات الحضانة (تظهر في الوثائق)</h2><label for="cn">اسم الحضانة</label><input id="cn" value="${esc(S.cfg.n)}"><label for="ca">العنوان</label><input id="ca" value="${esc(S.cfg.a)}"><label for="cp">الهاتف</label><input id="cp" value="${esc(S.cfg.p)}"></div><div class="panel"><h2>نسخة احتياطية</h2><textarea id="bk" readonly>${esc(JSON.stringify(S))}</textarea><p class="acts">${B('copy','','انسخ النسخة','sun')}</p><label for="rb">استعادة: الصق النص هنا</label><textarea id="rb"></textarea><p class="acts">${B('restore','','استعد البيانات','danger')}</p></div>`;
+const V={dash:vDash,kids:vKids,att:vAtt,pay:vPay,staff:vStaff,exp:vExp,set:vSet};
+const T=[['dash','التقارير'],['kids','الأطفال'],['att','الحضور'],['pay','الاشتراكات'],['staff','الموظفون'],['exp','المصاريف'],['set','الإعدادات']];
+function render(){
+ $('h').textContent=S.cfg.n||'دفتر الحضانة';
+ if(doc!==null){$('app').hidden=true;$('doc').hidden=false;$('doc').innerHTML='<p class="np">'+B('back','','رجوع')+' <small class="n">للطباعة استعمل تصدير PDF من أعلى الصفحة.</small></p>'+doc;return}
+ $('app').hidden=false;$('doc').hidden=true;
+ $('t').innerHTML=T.map(([k,l])=>`<button data-a="tab" data-id="${k}" class="${tab===k?'on':''}">${l}</button>`).join('');
+ $('main').innerHTML=V[tab]();
+}
+const sh=(d)=>{doc=d;render();scrollTo(0,0)};
+function rs(f,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,96,96);cb(c.toDataURL('image/jpeg',.7))};i.src=r.result};r.readAsDataURL(f)}
+const kid=id=>S.kids.find(k=>k.id===id),uid=()=>'i'+Date.now().toString(36)+Math.floor(Math.random()*999);
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('[data-a]');if(!t)return;
+ const a=t.dataset.a,id=t.dataset.id,s=t.dataset.s;
+ if(a==='install'){
+   if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(_){}deferredPrompt=null;render();return}
+   return;
+ }
+ if(a==='tab'){tab=id;ed=null;pf=null;delId=null;logOn=false}
+ else if(a==='in'){S[s][today]=S[s][today]||{};const d=new Date();S[s][today][id]={in:pd(d.getHours())+':'+pd(d.getMinutes())};save()}
+ else if(a==='out'){const d=new Date();S[s][today][id].out=pd(d.getHours())+':'+pd(d.getMinutes());save()}
+ else if(a==='undo'){delete S[s][today][id];save()}
+ else if(a==='logt')logOn=!logOn;
+ else if(a==='new'){ed='new';tmpPh=n
