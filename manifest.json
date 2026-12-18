@@ -1,0 +1,21 @@
+{
+  "name": "دفتر الحضانة",
+  "short_name": "الحضانة",
+  "description": "نظام عربي لإدارة الحضانة في الجزائر",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F8FA",
+  "theme_color": "#1F7A8C",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
