@@ -3,16 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>دفتر الحضانة</title>
+<meta name="claude:search" content="نظام عربي لإدارة الحضانة في الجزائر: تسجيل الأطفال وبيانات الأولياء، الحضور والغياب مع سجل شهري، الاشتراكات والدفعات ووصل السداد، الموظفون والرواتب والخصم، المصاريف، تقارير مالية، شهادة تمدرس وقوائم للطباعة، ونسخ احتياطي.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="نظام عربي لإدارة الحضانة في الجزائر">
-<meta name="theme-color" content="#1F7A8C">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="الحضانة">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F8FA;--card:#fff;--ink:#1B2B3A;--mute:#5B6B7A;--line:#D9E3EA;--brand:#1F7A8C;--onbrand:#fff;--sun:#F2B632;--onsun:#3A2A00;--warn:#C23B4E;--ok:#2A8F60;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -76,9 +68,6 @@ const m=n=>Number(n||0).toLocaleString('en-US')+' دج',nm=k=>(k.fn+' '+(k.ln||'
 const wa=(ph,t)=>{ph=(ph||'').replace(/\D/g,'');if(ph[0]==='0')ph='213'+ph.slice(1);return 'https://wa.me/'+ph+'?text='+encodeURIComponent(t)};
 const WA=(k,t,l)=>k.phone?`<a href="${wa(k.phone,t)}" target="_blank" rel="noopener"><button type="button">${l}</button></a>`:'';
 let tab='dash',mon=today.slice(0,7),q='',ed=null,pf=null,delId=null,doc=null,logOn=false,tmpPh=null;
-let deferredPrompt=null;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e});
-addEventListener('appinstalled',()=>{deferredPrompt=null});
 try{$('dt').textContent=now.toLocaleDateString('ar-DZ-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){$('dt').textContent=today}
 const B=(a,id,t,c,x)=>`<button data-a="${a}" data-id="${id||''}"${c?` class="${c}"`:''}${x||''}>${t}</button>`;
 const av=k=>k.photo?`<img class="av" src="${k.photo}" alt="">`:`<div class="av">${esc((k.fn||'?').charAt(0))}</div>`;
@@ -119,13 +108,7 @@ const vPay=()=>S.kids.map(k=>`<div class="panel"><div class="top">${av(k)}<div c
 const vStaff=()=>`<form class="panel" id="sf"><h2>إضافة موظف</h2><label for="sn">الاسم</label><input id="sn" required><label for="sr">الوظيفة</label><input id="sr"><label for="sp">الهاتف</label><input id="sp" type="tel"><label for="sl">الراتب الشهري (دج)</label><input id="sl" type="number" min="0" required><p><button class="pri" type="submit">أضف الموظف</button></p></form>`+S.staff.map(s=>arow('satt',s.id,s.name,`<small>${esc(s.role||'')} — راتب ${m(s.salary)}</small><small>غيابات الشهر ${absn(s.id,'',S.satt,today.slice(0,7))} — الصافي ${m(net(s,today.slice(0,7)))}</small><div class="acts">${delb('staff',s.id)}</div>`,`<div class="av">${esc(s.name.charAt(0))}</div>`)).join('')+`<small class="n">يُخصم من الراتب جزء من ستة وعشرين يوماً عن كل يوم غياب.</small>`;
 const CATS=['الإيجار','الكهرباء والماء','الأكل','اللوازم','أخرى'];
 const vExp=()=>{const l=S.exp.filter(x=>x.d.startsWith(mon)),t=l.reduce((s,x)=>s+ +x.a,0);return `<form class="panel" id="xf"><h2>تسجيل مصروف</h2><label for="xc">البند</label><select id="xc">${CATS.map(c=>`<option>${c}</option>`).join('')}</select><label for="xa">المبلغ (دج)</label><input id="xa" type="number" min="1" required><label for="xd">التاريخ</label><input id="xd" type="date" value="${today}"><label for="xn">ملاحظة</label><input id="xn"><p><button class="pri" type="submit">سجّل المصروف</button></p></form><label for="mn">الشهر</label><input id="mn" type="month" value="${mon}"><h2>مصاريف الشهر: ${m(t)}</h2>${l.map(x=>`<div class="kid"><div class="info"><strong>${esc(x.c)} — ${m(x.a)}</strong><small>${x.d} ${esc(x.n||'')}</small></div><div class="acts">${delb('exp',x.id)}</div></div>`).join('')||'<div class="empty">لا مصاريف.</div>'}`};
-const installBtn=()=>{
- if(deferredPrompt) return B('install','','📲 تثبيت التطبيق على الجهاز','pri');
- const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
- if(standalone) return '<small class="n">✓ التطبيق مثبّت ويعمل كتطبيق مستقل.</small>';
- return '<small class="n">لتثبيت التطبيق: افتح قائمة المتصفح واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». على iPhone استعمل زر المشاركة في Safari.</small>';
-};
-const vSet=()=>`<div class="panel"><h2>تثبيت التطبيق</h2><div class="acts" id="instw">${installBtn()}</div></div><div class="panel"><h2>بيانات الحضانة (تظهر في الوثائق)</h2><label for="cn">اسم الحضانة</label><input id="cn" value="${esc(S.cfg.n)}"><label for="ca">العنوان</label><input id="ca" value="${esc(S.cfg.a)}"><label for="cp">الهاتف</label><input id="cp" value="${esc(S.cfg.p)}"></div><div class="panel"><h2>نسخة احتياطية</h2><textarea id="bk" readonly>${esc(JSON.stringify(S))}</textarea><p class="acts">${B('copy','','انسخ النسخة','sun')}</p><label for="rb">استعادة: الصق النص هنا</label><textarea id="rb"></textarea><p class="acts">${B('restore','','استعد البيانات','danger')}</p></div>`;
+const vSet=()=>`<div class="panel"><h2>بيانات الحضانة (تظهر في الوثائق)</h2><label for="cn">اسم الحضانة</label><input id="cn" value="${esc(S.cfg.n)}"><label for="ca">العنوان</label><input id="ca" value="${esc(S.cfg.a)}"><label for="cp">الهاتف</label><input id="cp" value="${esc(S.cfg.p)}"></div><div class="panel"><h2>نسخة احتياطية</h2><textarea id="bk" readonly>${esc(JSON.stringify(S))}</textarea><p class="acts">${B('copy','','انسخ النسخة','sun')}</p><label for="rb">استعادة: الصق النص هنا</label><textarea id="rb"></textarea><p class="acts">${B('restore','','استعد البيانات','danger')}</p></div>`;
 const V={dash:vDash,kids:vKids,att:vAtt,pay:vPay,staff:vStaff,exp:vExp,set:vSet};
 const T=[['dash','التقارير'],['kids','الأطفال'],['att','الحضور'],['pay','الاشتراكات'],['staff','الموظفون'],['exp','المصاريف'],['set','الإعدادات']];
 function render(){
@@ -138,35 +121,31 @@ function render(){
 const sh=(d)=>{doc=d;render();scrollTo(0,0)};
 function rs(f,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,96,96);cb(c.toDataURL('image/jpeg',.7))};i.src=r.result};r.readAsDataURL(f)}
 const kid=id=>S.kids.find(k=>k.id===id),uid=()=>'i'+Date.now().toString(36)+Math.floor(Math.random()*999);
-document.addEventListener('click',async e=>{
+document.addEventListener('click',e=>{
  const t=e.target.closest('[data-a]');if(!t)return;
  const a=t.dataset.a,id=t.dataset.id,s=t.dataset.s;
- if(a==='install'){
-   if(deferredPrompt){deferredPrompt.prompt();try{await deferredPrompt.userChoice}catch(_){}deferredPrompt=null;render();return}
-   return;
- }
  if(a==='tab'){tab=id;ed=null;pf=null;delId=null;logOn=false}
  else if(a==='in'){S[s][today]=S[s][today]||{};const d=new Date();S[s][today][id]={in:pd(d.getHours())+':'+pd(d.getMinutes())};save()}
  else if(a==='out'){const d=new Date();S[s][today][id].out=pd(d.getHours())+':'+pd(d.getMinutes());save()}
  else if(a==='undo'){delete S[s][today][id];save()}
  else if(a==='logt')logOn=!logOn;
- else if(a==='new'){ed='new';tmpPh=n
-else if(a==='edit'){ed=id;tmpPh=null}
-else if(a==='cancel'){ed=null;pf=null}
-else if(a==='del')delId=id;
-else if(a==='delno')delId=null;
-else if(a==='delok'){const k={kid:'kids',staff:'staff',exp:'exp'}[s];S[k]=S[k].filter(x=>x.id!==id);delId=null;save()}
-else if(a==='pay')pf=id;
-else if(a==='paysave'){const v=+$('pa').value;if(v>0){kid(id).pays.push({d:today,a:v});save();pf=null}}
-else if(a==='cert'){return sh(cert(kid(id)))}
-else if(a==='rcpt'){return sh(rcpt(kid(id),+t.dataset.i))}
-else if(a==='stmt'){return sh(stmt(kid(id)))}
-else if(a==='klist'){return sh(klist())}
-else if(a==='rep'){return sh(repd())}
-else if(a==='back'){doc=null}
-else if(a==='copy'){const x=$('bk');x.select();try{navigator.clipboard.writeText(x.value).then(()=>t.textContent='تم النسخ ✓',()=>t.textContent='حدّد النص وانسخه يدوياً')}catch(err){t.textContent='حدّد النص وانسخه يدوياً'}return}
-else if(a==='restore'){try{const o=JSON.parse($('rb').value);if(!Array.isArray(o.kids))throw 0;S=Object.assign({kids:[],att:{},satt:{},staff:[],exp:[],cfg:{n:'',a:'',p:''},rep:{}},o);save();t.textContent='تمت الاستعادة ✓'}catch(err){t.textContent='النص غير صالح';return}}
-render();
+ else if(a==='new'){ed='new';tmpPh=null}
+ else if(a==='edit'){ed=id;tmpPh=null}
+ else if(a==='cancel'){ed=null;pf=null}
+ else if(a==='del')delId=id;
+ else if(a==='delno')delId=null;
+ else if(a==='delok'){const k={kid:'kids',staff:'staff',exp:'exp'}[s];S[k]=S[k].filter(x=>x.id!==id);delId=null;save()}
+ else if(a==='pay')pf=id;
+ else if(a==='paysave'){const v=+$('pa').value;if(v>0){kid(id).pays.push({d:today,a:v});save();pf=null}}
+ else if(a==='cert'){return sh(cert(kid(id)))}
+ else if(a==='rcpt'){return sh(rcpt(kid(id),+t.dataset.i))}
+ else if(a==='stmt'){return sh(stmt(kid(id)))}
+ else if(a==='klist'){return sh(klist())}
+ else if(a==='rep'){return sh(repd())}
+ else if(a==='back'){doc=null}
+ else if(a==='copy'){const x=$('bk');x.select();try{navigator.clipboard.writeText(x.value).then(()=>t.textContent='تم النسخ ✓',()=>t.textContent='حدّد النص وانسخه يدوياً')}catch(err){t.textContent='حدّد النص وانسخه يدوياً'}return}
+ else if(a==='restore'){try{const o=JSON.parse($('rb').value);if(!Array.isArray(o.kids))throw 0;S=Object.assign({kids:[],att:{},satt:{},staff:[],exp:[],cfg:{n:'',a:'',p:''},rep:{}},o);save();t.textContent='تمت الاستعادة ✓'}catch(err){t.textContent='النص غير صالح';return}}
+ render();
 });
 document.addEventListener('input',e=>{
  const i=e.target.id;
@@ -185,7 +164,6 @@ document.addEventListener('submit',e=>{
  save();render();
 });
 render();
-if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});}
 </script>
 </body>
 </html>
