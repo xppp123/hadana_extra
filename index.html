@@ -151,3 +151,41 @@ document.addEventListener('click',async e=>{
  else if(a==='undo'){delete S[s][today][id];save()}
  else if(a==='logt')logOn=!logOn;
  else if(a==='new'){ed='new';tmpPh=n
+else if(a==='edit'){ed=id;tmpPh=null}
+else if(a==='cancel'){ed=null;pf=null}
+else if(a==='del')delId=id;
+else if(a==='delno')delId=null;
+else if(a==='delok'){const k={kid:'kids',staff:'staff',exp:'exp'}[s];S[k]=S[k].filter(x=>x.id!==id);delId=null;save()}
+else if(a==='pay')pf=id;
+else if(a==='paysave'){const v=+$('pa').value;if(v>0){kid(id).pays.push({d:today,a:v});save();pf=null}}
+else if(a==='cert'){return sh(cert(kid(id)))}
+else if(a==='rcpt'){return sh(rcpt(kid(id),+t.dataset.i))}
+else if(a==='stmt'){return sh(stmt(kid(id)))}
+else if(a==='klist'){return sh(klist())}
+else if(a==='rep'){return sh(repd())}
+else if(a==='back'){doc=null}
+else if(a==='copy'){const x=$('bk');x.select();try{navigator.clipboard.writeText(x.value).then(()=>t.textContent='تم النسخ ✓',()=>t.textContent='حدّد النص وانسخه يدوياً')}catch(err){t.textContent='حدّد النص وانسخه يدوياً'}return}
+else if(a==='restore'){try{const o=JSON.parse($('rb').value);if(!Array.isArray(o.kids))throw 0;S=Object.assign({kids:[],att:{},satt:{},staff:[],exp:[],cfg:{n:'',a:'',p:''},rep:{}},o);save();t.textContent='تمت الاستعادة ✓'}catch(err){t.textContent='النص غير صالح';return}}
+render();
+});
+document.addEventListener('input',e=>{
+ const i=e.target.id;
+ if(i==='q'){q=e.target.value;$('lst').innerHTML=kl()}
+ else if(i==='cn'||i==='ca'||i==='cp'){S.cfg[{cn:'n',ca:'a',cp:'p'}[i]]=e.target.value;save();$('h').textContent=S.cfg.n||'دفتر الحضانة'}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='mn'&&e.target.value){mon=e.target.value;render()}
+ else if(e.target.id==='im'&&e.target.files[0])rs(e.target.files[0],d=>tmpPh=d);
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const i=e.target.id,v=x=>$(x).value.trim();
+ if(i==='kf'){const o=ed==='new'?{id:uid(),pays:[]}:kid(ed);Object.assign(o,{fn:v('fn'),ln:v('ln'),father:v('fa'),mother:v('mo'),mln:v('ml'),dob:v('db'),sec:v('sc'),health:v('hl'),phone:v('ph'),pick:v('pk'),fee:+v('fe')||0,start:v('st')||today});if(tmpPh)o.photo=tmpPh;if(ed==='new')S.kids.push(o);ed=null;tmpPh=null}
+ else if(i==='sf')S.staff.push({id:uid(),name:v('sn'),role:v('sr'),phone:v('sp'),salary:+v('sl')||0});
+ else if(i==='xf')S.exp.push({id:uid(),c:v('xc'),a:+v('xa'),d:v('xd')||today,n:v('xn')});
+ save();render();
+});
+render();
+if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});}
+</script>
+</body>
+</html>
